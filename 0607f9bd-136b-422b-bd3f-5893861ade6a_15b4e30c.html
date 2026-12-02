@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANS : REBORN</title>
+    <meta name="description" content="SANS : REBORN — cosmic countdown to a new beginning.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cosmic-bg: #0a0015;
+            --cosmic-purple: #a855f7;
+            --cosmic-glow: #c084fc;
+            --cosmic-dark: #1e0033;
+        }
+        body {
+            background: radial-gradient(ellipse at center, #1e0033 0%, #0a0015 70%);
+            font-family: 'Orbitron', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .glow-text {
+            text-shadow: 0 0 20px #a855f7, 0 0 60px #7c3aed, 0 0 100px #6d28d9;
+        }
+        .glow-box {
+            box-shadow: 0 0 30px #a855f766, 0 0 80px #6d28d944;
+            border: 1px solid #a855f755;
+        }
+        .neon-pulse {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 20px #a855f7, 0 0 60px #7c3aed; }
+            50% { text-shadow: 0 0 30px #c084fc, 0 0 80px #a855f7, 0 0 120px #7c3aed; }
+        }
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 4s infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+        .timer-unit {
+            background: rgba(168, 85, 247, 0.08);
+            backdrop-filter: blur(4px);
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            min-width: 100px;
+            text-align: center;
+            border: 1px solid #a855f722;
+        }
+        .timer-number {
+            font-size: 3.5rem;
+            line-height: 1;
+            font-weight: 900;
+            color: #c084fc;
+        }
+        @media (max-width: 640px) {
+            .timer-number { font-size: 2.5rem; }
+            .timer-unit { min-width: 70px; padding: 0.75rem 1rem; }
+        }
+        .released-message {
+            font-size: 3rem;
+            color: #e9d5ff;
+            text-shadow: 0 0 40px #a855f7, 0 0 80px #7c3aed;
+            animation: pulse-glow 1.5s ease-in-out infinite;
+        }
+        .sub-message {
+            color: #c084fc;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 1.5rem;
+            font-family: 'Orbitron', monospace;
+        }
+        .script-box {
+            background: rgba(10, 0, 21, 0.9);
+            border: 1px solid #a855f766;
+            box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.15);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .copy-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 28px rgba(192, 132, 252, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars background -->
+    <div id="stars-container"></div>
+
+    <header class="text-center px-4 py-8">
+        <h1 class="text-6xl sm:text-7xl md:text-8xl font-black text-purple-300 glow-text neon-pulse tracking-widest drop-shadow-2xl">
+            SANS : REBORN
+        </h1>
+        <p class="text-purple-400/70 text-base sm:text-lg mt-4 tracking-[0.3em] uppercase">The countdown begins</p>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center w-full px-4">
+        <div id="timer-container" class="flex flex-wrap gap-4 sm:gap-6 md:gap-8 justify-center glow-box rounded-2xl p-6 sm:p-8 md:p-10 bg-[#0a0015]/70 backdrop-blur-sm max-w-3xl w-full mx-auto">
+            <!-- Timer content replaced by JS -->
+        </div>
+    </main>
+
+    <!--
+        HOW TO RELEASE YOUR SCRIPT:
+        1. Paste your loadstring script inside the script tag below.
+        2. When you want to remove the "RELEASED" text and display your script,
+           delete the opening and closing comment lines directly wrapping the script tag below.
+    -->
+    <!--
+    <script id="loadstring-script" type="text/plain">
+loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
+    </script>
+    -->
+
+    <footer class="py-8 text-center">
+        <p class="text-purple-500/40 text-xs tracking-[0.2em]">✦ awaiting the new dawn ✦</p>
+    </footer>
+
+    <script>
+        // ━━━ DATA LAYER ━━━
+        const starCount = 120;
+
+        // Target: 5 days from now, rounded up to 17:00 GMT+4
+        // We compute "5 days from now" then set to 17:00 GMT+4
+        function getTargetDate() {
+            const now = new Date();
+            const target = new Date(now);
+            target.setDate(target.getDate() + 5);
+            target.setUTCHours(13, 0, 0, 0); // 17:00 GMT+4 = 13:00 UTC
+            // If the computed target is in the past (possible if today + 5 at 17:00 already passed?),
+            // we add one more day. But since we always go 5 days forward, it should be fine.
+            return target;
+        }
+
+        const targetDate = getTargetDate();
+
+        // Timer units data
+        const timerUnits = [
+            { id: 'days', label: 'Days', max: 99 },
+            { id: 'hours', label: 'Hours', max: 23 },
+            { id: 'minutes', label: 'Minutes', max: 59 },
+            { id: 'seconds', label: 'Seconds', max: 59 }
+        ];
+
+        // ━━━ RENDER FUNCTIONS ━━━
+        function renderStars(count) {
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2.5 + 1;
+                const delay = Math.random() * 5;
+                html += `<div class="star" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s;"></div>`;
+            }
+            return html;
+        }
+
+        function renderTimer() {
+            return timerUnits.map(unit => `
+                <div class="timer-unit">
+                    <div class="timer-number" id="timer-${unit.id}">00</div>
+                    <div class="text-purple-400/60 text-xs sm:text-sm uppercase tracking-widest mt-1">${unit.label}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderReleased() {
+            return `
+                <div class="text-center w-full py-4">
+                    <div class="released-message font-black">RELEASED</div>
+                    <div class="sub-message">waiting for website to update...</div>
+                </div>
+            `;
+        }
+
+        function showScriptOutput(scriptText) {
+            timerContainer.innerHTML = `
+                <div class="w-full text-center space-y-5">
+                    <div class="text-purple-300 text-lg sm:text-xl font-bold tracking-[0.25em] uppercase glow-text">
+                        SCRIPT
+                    </div>
+                    <pre class="script-box rounded-xl p-4 sm:p-5 text-left text-purple-200 text-xs sm:text-sm overflow-x-auto whitespace-pre-wrap break-all"><code id="script-output"></code></pre>
+                    <button id="copy-script-btn" type="button" class="copy-btn px-6 py-3 rounded-xl text-white font-bold text-sm tracking-widest uppercase cursor-pointer">
+                        Copy Script
+                    </button>
+                </div>
+            `;
+            document.getElementById('script-output').textContent = scriptText;
+        }
+
+        function getActiveLoadstring() {
+            const scriptEl = document.getElementById('loadstring-script');
+            if (!scriptEl) return null;
+            const text = scriptEl.textContent.trim();
+            return text.length > 0 ? text : null;
+        }
+
+        // ━━━ MOUNT ━━━
+        document.getElementById('stars-container').innerHTML = renderStars(starCount);
+        const timerContainer = document.getElementById('timer-container');
+        timerContainer.innerHTML = renderTimer();
+
+        // ━━━ COUNTDOWN LOGIC ━━━
+        function updateTimer() {
+            const activeScript = getActiveLoadstring();
+            if (activeScript) {
+                showScriptOutput(activeScript);
+                return true;
+            }
+
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                timerContainer.innerHTML = renderReleased();
+                return true;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            const dayEl = document.getElementById('timer-days');
+            const hourEl = document.getElementById('timer-hours');
+            const minEl = document.getElementById('timer-minutes');
+            const secEl = document.getElementById('timer-seconds');
+
+            if (dayEl) dayEl.textContent = String(days).padStart(2, '0');
+            if (hourEl) hourEl.textContent = String(hours).padStart(2, '0');
+            if (minEl) minEl.textContent = String(minutes).padStart(2, '0');
+            if (secEl) secEl.textContent = String(seconds).padStart(2, '0');
+            return false;
+        }
+
+        let timerInterval = null;
+        if (!updateTimer()) {
+            timerInterval = setInterval(() => {
+                if (updateTimer() && timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }, 1000);
+        }
+
+        // ━━━ EVENT DELEGATION ━━━
+        document.addEventListener('click', async function(e) {
+            const copyBtn = e.target.closest('#copy-script-btn');
+            if (copyBtn) {
+                const outputEl = document.getElementById('script-output');
+                if (!outputEl) return;
+                try {
+                    await navigator.clipboard.writeText(outputEl.textContent);
+                    copyBtn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Copy Script';
+                    }, 2000);
+                } catch (err) {
+                    const range = document.createRange();
+                    range.selectNodeContents(outputEl);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
+                return;
+            }
+
+            const link = e.target.closest('a[href^="#"]');
+            if (!link) return;
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
