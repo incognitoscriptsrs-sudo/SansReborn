@@ -101,7 +101,6 @@
     </style>
 </head>
 <body>
-    <!-- Stars background -->
     <div id="stars-container"></div>
 
     <header class="text-center px-4 py-8">
@@ -113,7 +112,6 @@
 
     <main class="flex-1 flex items-center justify-center w-full px-4">
         <div id="timer-container" class="flex flex-wrap gap-4 sm:gap-6 md:gap-8 justify-center glow-box rounded-2xl p-6 sm:p-8 md:p-10 bg-[#0a0015]/70 backdrop-blur-sm max-w-3xl w-full mx-auto">
-            <!-- Timer content replaced by JS -->
         </div>
     </main>
 
@@ -130,28 +128,21 @@ loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
     -->
 
     <footer class="py-8 text-center">
-        <p class="text-purple-500/40 text-xs tracking-[0.2em]">✦ awaiting the new dawn ✦</p>
+        <p class="text-purple-500/40 text-xs tracking-[0.2em]">✦ awaiting the website update ✦</p>
     </footer>
 
     <script>
-        // ━━━ DATA LAYER ━━━
         const starCount = 120;
-
-        // Target: 5 days from now, rounded up to 17:00 GMT+4
-        // We compute "5 days from now" then set to 17:00 GMT+4
         function getTargetDate() {
             const now = new Date();
             const target = new Date(now);
             target.setDate(target.getDate() + 5);
-            target.setUTCHours(13, 0, 0, 0); // 17:00 GMT+4 = 13:00 UTC
-            // If the computed target is in the past (possible if today + 5 at 17:00 already passed?),
-            // we add one more day. But since we always go 5 days forward, it should be fine.
+            target.setUTCHours(13, 0, 0, 0);
             return target;
         }
 
         const targetDate = getTargetDate();
 
-        // Timer units data
         const timerUnits = [
             { id: 'days', label: 'Days', max: 99 },
             { id: 'hours', label: 'Hours', max: 23 },
@@ -159,7 +150,6 @@ loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
             { id: 'seconds', label: 'Seconds', max: 59 }
         ];
 
-        // ━━━ RENDER FUNCTIONS ━━━
         function renderStars(count) {
             let html = '';
             for (let i = 0; i < count; i++) {
@@ -212,12 +202,10 @@ loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
             return text.length > 0 ? text : null;
         }
 
-        // ━━━ MOUNT ━━━
         document.getElementById('stars-container').innerHTML = renderStars(starCount);
         const timerContainer = document.getElementById('timer-container');
         timerContainer.innerHTML = renderTimer();
 
-        // ━━━ COUNTDOWN LOGIC ━━━
         function updateTimer() {
             const activeScript = getActiveLoadstring();
             if (activeScript) {
@@ -261,7 +249,6 @@ loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
             }, 1000);
         }
 
-        // ━━━ EVENT DELEGATION ━━━
         document.addEventListener('click', async function(e) {
             const copyBtn = e.target.closest('#copy-script-btn');
             if (copyBtn) {
