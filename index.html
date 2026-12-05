@@ -126,9 +126,9 @@ loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))
     <script>
         const starCount = 120;
         function getTargetDate() {
-            // Locked to 17:51 GMT+4 (which is 13:51 UTC) for test
+            // Locked to today at 20:00 GMT+4 (which is 16:00 UTC)
             const target = new Date();
-            target.setUTCHours(13, 51, 0, 0);
+            target.setUTCHours(16, 0, 0, 0);
             return target;
         }
 
