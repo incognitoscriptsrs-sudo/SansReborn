@@ -115,9 +115,17 @@
         </div>
     </main>
 
+    <!--
+        HOW TO RELEASE YOUR SCRIPT:
+        1. Paste your loadstring script inside the script tag below.
+        2. When you want to remove the "RELEASED" text and display your script,
+           delete the opening and closing comment lines directly wrapping the script tag below.
+    -->
+    <!--
     <script id="loadstring-script" type="text/plain">
-loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))()
+loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
     </script>
+    -->
 
     <footer class="py-8 text-center">
         <p class="text-purple-500/40 text-xs tracking-[0.2em]">✦ Sans release countdown ✦</p>
@@ -126,9 +134,10 @@ loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))
     <script>
         const starCount = 120;
         function getTargetDate() {
-            // Locked to today at 20:00 GMT+4 (which is 16:00 UTC)
-            const target = new Date();
-            target.setUTCHours(16, 0, 0, 0);
+            const now = new Date();
+            const target = new Date(now);
+            target.setDate(target.getDate() + 5);
+            target.setUTCHours(13, 0, 0, 0);
             return target;
         }
 
@@ -162,11 +171,20 @@ loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))
             `).join('');
         }
 
+        function renderReleased() {
+            return `
+                <div class="text-center w-full py-4">
+                    <div class="released-message font-black">RELEASED</div>
+                    <div class="sub-message">waiting for website to update...</div>
+                </div>
+            `;
+        }
+
         function showScriptOutput(scriptText) {
             timerContainer.innerHTML = `
                 <div class="w-full text-center space-y-5">
                     <div class="text-purple-300 text-lg sm:text-xl font-bold tracking-[0.25em] uppercase glow-text">
-                        SCRIPT RELEASED
+                        SCRIPT
                     </div>
                     <pre class="script-box rounded-xl p-4 sm:p-5 text-left text-purple-200 text-xs sm:text-sm overflow-x-auto whitespace-pre-wrap break-all"><code id="script-output"></code></pre>
                     <button id="copy-script-btn" type="button" class="copy-btn px-6 py-3 rounded-xl text-white font-bold text-sm tracking-widest uppercase cursor-pointer">
@@ -189,12 +207,17 @@ loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))
         timerContainer.innerHTML = renderTimer();
 
         function updateTimer() {
+            const activeScript = getActiveLoadstring();
+            if (activeScript) {
+                showScriptOutput(activeScript);
+                return true;
+            }
+
             const now = new Date();
             const diff = targetDate - now;
 
-            const activeScript = (diff <= 0) ? `loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))()` : getActiveLoadstring();
-            if (activeScript || diff <= 0) {
-                showScriptOutput(activeScript || `loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/ae46a3/-OjHbVE_Ahl6DLB0"))()`);
+            if (diff <= 0) {
+                timerContainer.innerHTML = renderReleased();
                 return true;
             }
 
