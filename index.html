@@ -136,8 +136,8 @@ loadstring(game:HttpGet("YOUR_LOADSTRING_URL_HERE"))()
         function getTargetDate() {
             const now = new Date();
             const target = new Date(now);
-            target.setDate(target.getDate() + 5);
-            target.setUTCHours(13, 0, 0, 0);
+            target.setDate(target.getDate() + 0);
+            target.setUTCHours(20, 0, 0, 0);
             return target;
         }
 
